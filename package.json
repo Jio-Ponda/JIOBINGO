@@ -1,0 +1,27 @@
+{
+  "name": "JIOBINGO",
+  "description": "Application JIOBINGO",
+  "version": "1.0.0",
+  "main": "main.js",
+  "author": "Jio-Ponda",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "build": {
+    "appId": "com.jiobingo.app",
+    "productName": "JIOBINGO",
+    "win": {
+      "target": "nsis",
+      "icon": "wheel.png"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/.cache"
+    ]
+  },
+  "devDependencies": {
+    "electron": "^36.4.0",
+    "electron-builder": "^26.0.12"
+  }
+}

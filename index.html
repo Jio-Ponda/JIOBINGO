@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Bingo Stream</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- OVERLAY SOMBRE -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- VOLET LATÉRAL -->
+    <div class="side-panel" id="sidePanel">
+        <button class="panel-btn" id="btnCouleurCases">couleur<br>des cases</button>
+        <button class="panel-btn" id="btnCouleurFond">couleur<br>du fond</button>
+        <button class="panel-btn" id="btnCouleurTexte">couleur<br>du texte</button>
+        <button class="panel-btn" id="btnChangerCases">changer<br>les cases</button>
+    </div>
+
+    <!-- CONTENEUR RATIO 16/9 -->
+    <div class="scene">
+        <div class="bingo-container" id="bingoContainer">
+
+            <!-- ROUE -->
+            <button class="wheel-btn" id="wheelBtn">
+                <img src="wheel.png" alt="roue" id="wheelImg">
+            </button>
+
+            <!-- GRILLE -->
+            <div class="bingo-grid" id="bingoGrid"></div>
+
+            <!-- RESET -->
+            <div class="bottom-buttons">
+                <button class="reset-btn" id="btnReset">RESET</button>
+                <button class="terminer-btn" id="btnTerminer">✓ TERMINER</button>
+            </div>
+
+            <!-- FOOTER -->
+            <p class="footer-text">developed by JIOPONDA</p>
+
+        </div>
+    </div>
+
+    <!-- POP-UP COULEUR DES CASES -->
+    <div class="popup-overlay" id="popupCasesOverlay">
+        <div class="popup">
+            <button class="popup-close" id="closeCases">✕</button>
+            <p class="popup-title">Couleur des cases</p>
+            <hr class="popup-divider">
+
+            <div class="color-section">
+                <span class="color-label">Case validée ✅</span>
+                <div class="color-preview" id="previewValide"></div>
+                <div class="slider-group">
+                    <label>Teinte</label>
+                    <input type="range" class="slider hue-slider" id="hueValide" min="0" max="360" value="270">
+                </div>
+                <div class="slider-group">
+                    <label>Luminosité</label>
+                    <input type="range" class="slider light-slider" id="lightValide" min="15" max="88" value="55">
+                </div>
+                <div class="slider-group">
+                    <label>Saturation</label>
+                    <input type="range" class="slider sat-slider" id="satValide" min="0" max="100" value="75">
+                </div>
+            </div>
+
+            <hr class="popup-divider">
+
+            <div class="color-section">
+                <span class="color-label">Case non validée ⬜</span>
+                <div class="color-preview" id="previewNonValide"></div>
+                <div class="slider-group">
+                    <label>Teinte</label>
+                    <input type="range" class="slider hue-slider" id="hueNonValide" min="0" max="360" value="270">
+                </div>
+                <div class="slider-group">
+                    <label>Luminosité</label>
+                    <input type="range" class="slider light-slider" id="lightNonValide" min="15" max="88" value="40">
+                </div>
+                <div class="slider-group">
+                    <label>Saturation</label>
+                    <input type="range" class="slider sat-slider" id="satNonValide" min="0" max="100" value="75">
+                </div>
+            </div>
+
+            <button class="popup-apply" id="applyCases">Appliquer</button>
+        </div>
+    </div>
+
+    <!-- POP-UP COULEUR DU FOND -->
+    <div class="popup-overlay" id="popupFondOverlay">
+        <div class="popup">
+            <button class="popup-close" id="closeFond">✕</button>
+            <p class="popup-title">Couleur du fond</p>
+            <hr class="popup-divider">
+
+            <div class="color-section">
+                <div class="color-preview" id="previewFond"></div>
+                <div class="slider-group">
+                    <label>Teinte</label>
+                    <input type="range" class="slider hue-slider" id="hueFond" min="0" max="360" value="0">
+                </div>
+                <div class="slider-group">
+                    <label>Luminosité</label>
+                    <input type="range" class="slider light-slider" id="lightFond" min="15" max="88" value="83">
+                </div>
+                <div class="slider-group">
+                    <label>Saturation</label>
+                    <input type="range" class="slider sat-slider" id="satFond" min="0" max="100" value="75">
+                </div>
+            </div>
+
+            <button class="popup-apply" id="applyFond">Appliquer</button>
+        </div>
+    </div>
+
+    <!-- POP-UP COULEUR DU TEXTE -->
+    <div class="popup-overlay" id="popupTexteOverlay">
+        <div class="popup">
+            <button class="popup-close" id="closeTexte">✕</button>
+            <p class="popup-title">Couleur du texte</p>
+            <hr class="popup-divider">
+
+            <div class="color-section">
+                <div class="toggle-text-group">
+                    <button class="toggle-text-btn" id="btnTexteWhite"
+                        style="background:#222; color:white; border-color:#222;">
+                        ● Blanc
+                    </button>
+                    <button class="toggle-text-btn" id="btnTexteBlack"
+                        style="background:#f5f5f5; color:#222; border-color:#ddd;">
+                        ● Noir
+                    </button>
+                </div>
+                <div class="color-preview" id="previewTexte" style="display:flex; align-items:center; justify-content:center;
+                        font-weight:700; font-size:16px; letter-spacing:1px;">
+                    Aperçu texte
+                </div>
+            </div>
+
+            <button class="popup-apply" id="applyTexte">Appliquer</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
